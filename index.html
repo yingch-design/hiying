@@ -21,7 +21,7 @@
     max-width:0;
     opacity:0;
     transform:translateY(-.26em) scale(.45);
-    transition:max-width 215ms ease-in-out, opacity 145ms ease, transform 200ms ease;
+    transition:max-width 107.5ms ease-in-out, opacity 72.5ms ease, transform 100ms ease;
     transition-delay:var(--out);
   }
   #ying.open .extra {
@@ -49,7 +49,7 @@
       part.className = 'extra';
       part.setAttribute('aria-hidden','true');
       part.style.setProperty('--in', (i-2)*18+'ms');
-      part.style.setProperty('--out', (11-i)*27+'ms');
+      part.style.setProperty('--out', (11-i)*13.5+'ms');
     }
     if (i === 12) part.className = 'comma';
     (i < 12 ? line : tail).append(part);
@@ -70,7 +70,7 @@
         {transform:'translateX(-.105em)', offset:.75, easing:'ease-in-out'},
         {transform:'translateX(.09em)', offset:.88, easing:'ease-in-out'},
         {transform:'none'}
-      ], {duration:620});
+      ], {duration:310});
       return;
     }
     tail.animate([
