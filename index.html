@@ -1,0 +1,18 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ying · Greeting preview</title>
+<style>
+body{margin:0;display:grid;min-height:100svh;align-content:center;background:#faf9f6;font:14px system-ui}
+main{text-align:left}
+footer{position:fixed;bottom:9%;left:0;width:100%;display:flex;justify-content:center;gap:12px}
+button{border:1px solid #ddd9d3;background:white;border-radius:30px;padding:12px 20px;cursor:pointer;font:inherit}
+button:hover{background:#efede8}
+</style>
+<main></main><footer><button onclick="location.reload()">↻ Replay</button><button id="copy">Copy Framer code</button></footer>
+<script>
+fetch('embed.txt',{cache:'no-store'}).then(r=>r.text()).then(html=>{
+document.querySelector('main').append(document.createRange().createContextualFragment(html));
+document.querySelector('#copy').onclick=async function(){
+try{await navigator.clipboard.writeText(html);this.textContent='Copied!'}catch{location.href='embed.txt'}
+}
+})
+</script>
